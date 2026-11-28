@@ -73,6 +73,3 @@ export const UPLOAD_DRAFT_TIP =
 
 export const UPLOAD_SUBMIT_TIP =
   "Creates the dataset and moves it to pending review. Required fields from all steps must be complete.";
-
-export const UPLOAD_PREFILL_TIP =
-  "Fills the form with sample values for local testing. Turn off before a real submission.";
