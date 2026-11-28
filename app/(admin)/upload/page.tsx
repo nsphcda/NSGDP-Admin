@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/feedback/empty-state";
@@ -37,7 +36,7 @@ import {
   DEFAULT_DATASET_LICENSE,
   UPDATE_FREQUENCY_OPTIONS,
 } from "@/lib/constants/dataset-metadata";
-import { UPLOAD_FIELD_TOOLTIPS, UPLOAD_CONTACT_EMAIL_TIP, UPLOAD_DRAFT_TIP, UPLOAD_PAGE_AGENCY_TIP, UPLOAD_PAGE_TIP, UPLOAD_PREFILL_TIP, UPLOAD_STEP_TIPS, UPLOAD_STEPS_PANEL_TIP, UPLOAD_SUBMIT_TIP } from "@/lib/constants/upload-tooltips";
+import { UPLOAD_FIELD_TOOLTIPS, UPLOAD_CONTACT_EMAIL_TIP, UPLOAD_DRAFT_TIP, UPLOAD_PAGE_AGENCY_TIP, UPLOAD_PAGE_TIP, UPLOAD_STEP_TIPS, UPLOAD_STEPS_PANEL_TIP, UPLOAD_SUBMIT_TIP } from "@/lib/constants/upload-tooltips";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useToast } from "@/lib/hooks/use-toast";
 import type { DatasetFormat, DatasetVisibility } from "@/lib/api/datasets";
@@ -295,49 +294,11 @@ export default function AdminUploadDatasetPage() {
     setUploadedFiles([]);
   };
 
-  // Off by default — only fills the form when explicitly opted into via the
-  // small checkbox in the header, and clears back out if unchecked.
-  const [prefillTestData, setPrefillTestData] = useState(false);
-  const togglePrefill = (checked: boolean) => {
-    setPrefillTestData(checked);
-    if (checked) {
-      setTitle(`Test Health Dataset ${new Date().getFullYear()} - ${Date.now().toString().slice(-6)}`);
-      setDescription(
-        "Sample dataset used for testing the admin upload flow and data validation. Contains placeholder health data for Niger State."
-      );
-      setTags(["health", "test", "niger-state"]);
-      setSelectedLGAs(["Minna", "Suleja", "Bida"]);
-      setTemporalCoverageStart("2025-01-01");
-      setTemporalCoverageEnd("2025-12-31");
-      setDiseaseIndicators(["Confirmed cases", "Deaths"]);
-      setMethodology("Facility-based routine reporting via DHIS2");
-      setLimitations("Data may have reporting delays from rural facilities");
-      setResponsibleDept("Disease Surveillance Unit");
-      setContactPerson("Jane Doe");
-      setContactEmail("jane.doe@example.org");
-      setUpdateFrequency("Monthly");
-    } else {
-      setTitle("");
-      setDescription("");
-      setTags([]);
-      setSelectedLGAs([]);
-      setTemporalCoverageStart("");
-      setTemporalCoverageEnd("");
-      setDiseaseIndicators([]);
-      setMethodology("");
-      setLimitations("");
-      setResponsibleDept("");
-      setContactPerson("");
-      setContactEmail("");
-      setUpdateFrequency("");
-    }
-  };
-
   const developmentPartners = useMemo(() => orgsData?.data ?? [], [orgsData?.data]);
   const categories = useMemo(() => categoriesData?.data ?? [], [categoriesData?.data]);
   const effectiveDevelopmentPartnerId =
     developmentPartnerId || (presetAgency ? developmentPartners.find((o) => o.is_platform_owner)?.id ?? "" : "");
-  const effectiveCategoryId = categoryId || (prefillTestData ? categories[0]?.id ?? "" : "");
+  const effectiveCategoryId = categoryId;
   const agencyOrg = developmentPartners.find((o) => o.is_platform_owner);
   const currentStepMeta = steps.find((step) => step.id === currentStep);
 
@@ -556,14 +517,6 @@ export default function AdminUploadDatasetPage() {
           >
             Step {currentStep} of {steps.length}
           </Badge>
-          <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border bg-card px-3 text-xs text-muted-foreground">
-            <Checkbox
-              checked={prefillTestData}
-              onCheckedChange={(checked) => togglePrefill(!!checked)}
-            />
-            Prefill test data
-            <HelpTip content={UPLOAD_PREFILL_TIP} label="About prefill test data" />
-          </label>
         </div>
       </div>
 
